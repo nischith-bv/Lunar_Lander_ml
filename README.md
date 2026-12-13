@@ -8,6 +8,8 @@
 An autonomous spacecraft descent controller trained using Deep Reinforcement Learning (DRL) in Farama Gymnasium's Box2D rigid-body dynamics environment. Instead of classical PID or LQR flight controllers, an AI policy learns closed-loop attitude stabilization, thrust modulation, and soft touchdown dynamics using **Proximal Policy Optimization (PPO)**.
 
 ---
+## Working Demo (Master Model — 700k Timesteps)
+![Trained PPO Agent Landing](media/lunarlander_demo.gif)
 
 ## Benchmark Performance
 
