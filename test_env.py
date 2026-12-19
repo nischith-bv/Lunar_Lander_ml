@@ -4,7 +4,7 @@ import gymnasium as gym
 env = gym.make("LunarLander-v3")
 state, info = env.reset()
 
-print("Initial Observapython test_env.pytion (State Vector):")
+print("Initial Observation (State Vector):")
 print(state)
 print("\nAction Space:", env.action_space)
 

@@ -32,7 +32,7 @@ The official solve criteria for `LunarLander-v3` requires a 100-episode mean ret
 
 To discourage horizontal drift and eliminate off-pad landings, a custom Gymnasium `RewardWrapper` was implemented in `train_shaped.py`:
 
-$$R'_t = R_t - 0.5 \cdot \vert{}x_t\vert{} - 0.3 \cdot \vert{}\theta_t\vert{} - 0.4 \cdot \vert{}v_{x,t}\vert{}$$
+$$R'_t = R_t - 0.5 \cdot \vert{}x_t\vert{} - 0.3 \cdot \vert{}\theta_t\vert{} - 0.4 \cdot \vert{}v_{x,t}\vert{} \cdot \mathbf{1}[y_t < 0.5]$$
 
 ### Why It Failed
 Episodes span 400–800 simulation frames. The negative per-frame penalty accumulated to between $-150$ and $-300$ points simply for hovering and stabilizing. Optimization gradients drove the policy to crash or terminate descent as rapidly as possible to limit cumulative loss, dropping performance to a mean of **0.63**.
@@ -53,16 +53,23 @@ Dense rewards must satisfy **Potential-Based Reward Shaping (PBRS)** principles 
 ## Project Structure
 
 ```text
-Lunar_lander_ml/
+Lunar_Lander_ml/
+├── media/
+│   └── lunarlander_demo.gif         # Demo landing GIF of the master policy
 ├── convergence_comparison.png       # Publication-ready 300 DPI benchmark chart
+├── make_gif.py                      # Script to record the demo GIF via imageio
 ├── plot_results.py                  # Headless Matplotlib visualization script
 ├── test_env.py                      # Box2D dependency & observation sanity check
-├── train.py                         # Baseline & mid-tuned PPO training pipeline
+├── train.py                         # Mid-tuned PPO training pipeline (400k steps)
 ├── train_shaped.py                  # Custom RewardWrapper experiment (reward hacking)
 ├── train_final.py                   # Master benchmark-solving model training script
 ├── visualize.py                     # Interactive 60 FPS Pygame physical simulation
-├── ppo_lunar_lander_master.zip      # Trained model weights (276.15 benchmark)
-├── requirements.txt                 # Pinned dependencies
+├── ppo_lunar_lander.zip             # Baseline model weights (150k steps)
+├── ppo_lunar_lander_solved.zip      # Mid-tuned model weights (400k steps)
+├── ppo_lunar_lander_precision.zip   # Naive shaped model weights (300k steps)
+├── ppo_lunar_lander_master.zip      # Trained master model weights (276.15 benchmark)
+├── requirements.txt                 # Python dependencies
+├── LICENSE                          # MIT License
 └── README.md
 ```
 
@@ -72,9 +79,9 @@ Lunar_lander_ml/
 
 ### 1. Environment Setup
 ```bash
-git clone [https://github.com/nischith-bv/Lunar_Lander_ml.git](https://github.com/nischith-bv/Lunar_Lander_ml.git)
+git clone https://github.com/nischith-bv/Lunar_Lander_ml.git
 cd Lunar_Lander_ml
-pip install "gymnasium[box2d]" stable-baselines3 torch matplotlib
+pip install -r requirements.txt
 ```
 
 ### 2. Run the Visualizer
